@@ -22,6 +22,3 @@
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# local tool settings
-.claude/
