@@ -5,7 +5,6 @@ import { Project } from "@/data/content";
 
 const imageFrame: Record<string, string> = {
   sparktrace: "h-36",
-  tile: "h-44",
   turnsight: "h-52",
   "spotify-hues": "h-60",
   "partner-desk": "h-64",

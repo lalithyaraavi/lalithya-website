@@ -142,6 +142,23 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "flight-of-passage",
+    title: "Flight of Passage, Live",
+    tagline: "When should you actually get in line? A live data pipeline that answers it every 10 minutes",
+    tags: ["Python", "SQL", "PySpark", "Airflow", "Data Engineering"],
+    year: "2026",
+    color: "#1E2A44",
+    images: ["/photos/flight-of-passage-cover.png"],
+    description:
+      "I waited three hours for Flight of Passage once. Totally worth it, but never again. So I built a pipeline that answers the question properly: every 10 minutes it pulls the posted wait for every ride at Animal Kingdom, cleans it, checks it, and updates a live page that shows the best hour to ride.\n\nIt follows a bronze, silver, gold design. Bronze keeps the raw feed exactly as received, silver deduplicates it, converts it to park time and flags anything odd, and gold is built in SQL (DuckDB) with window functions that find each day's best hour and a weekday heatmap. Quality checks catch late runs, stale feeds, schema changes and impossible jumps before they reach the page. I also rebuilt the cleaning step in PySpark and checked it matches the Python version row for row, and added an Airflow DAG with retries.\n\nIn the first five park days it ran 436 times with zero failures and collected 9,156 ride readings. The peak moved anywhere from 10 AM to 5 PM, but the line almost always eased mid-afternoon, and the day mattered even more: Sunday's average wait was nearly double Saturday's.",
+    outcome: "On Nov 30, the best hour to ride averaged 23 min against an 85 min peak, about 73% shorter.",
+    outcomeLabel: "FINDING",
+    links: [
+      { label: "Live page", url: "https://flight-of-passage-live.vercel.app/" },
+      { label: "GitHub", url: "https://github.com/lalithyaraavi/flight-of-passage-live" },
+    ],
+  },
+  {
     slug: "presense",
     title: "PreSense",
     tagline: "An intuition-powered personal safety app",
@@ -157,22 +174,6 @@ export const projects: Project[] = [
       { label: "Figma Prototype", url: "https://www.figma.com/proto/7tK37MnBUToTgnHMiDYrvp/PreSense?node-id=162-285&t=m0QoN2YpW1sHHIP3-1" },
       { label: "Pitch", url: "https://www.figma.com/deck/rkmb8o0lnMBy3HOVAzZDiI/Team-Gwendon-tdie?node-id=23-8&t=aGWpJmboONPPQnYo-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" },
       { label: "Figma Frames / Design", url: "https://www.figma.com/design/7tK37MnBUToTgnHMiDYrvp/PreSense?node-id=162-281&t=2LaEkIvKjip4Nww9-0" },
-    ],
-  },
-  {
-    slug: "tile",
-    title: "TILE (Task Inspired Live Engagement)",
-    tagline: "Gamified chore productivity",
-    tags: ["Product Design", "Prototyping", "Figma"],
-    year: "2026",
-    color: "#E8E2F5",
-    images: ["/photos/tile.png", "/photos/tile2.png", "/photos/tile3.png"],
-    description:
-      "TILE is a socially driven productivity experience designed around competition and visual storytelling. Users join public or private rooms to complete specific tasks and earn custom tiles that represent each win. These tiles are designed to assemble into a growing mosaic of ordinary life, turning everyday achievements into a collaborative digital artwork that visualizes collective progress and connection.",
-    outcome: "University students struggle to stay motivated with repetitive chores like laundry and dishes. How might we make these moments more engaging while building social connection?",
-    outcomeLabel: "DESIGN PROBLEM",
-    links: [
-      { label: "Prototype", url: "https://lair-ardent-50142270.figma.site/" },
     ],
   },
   {
