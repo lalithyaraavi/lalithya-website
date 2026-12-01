@@ -128,14 +128,14 @@ export const projects: Project[] = [
   {
     slug: "flight-of-passage",
     title: "Flight of Passage, Live",
-    tagline: "When should you actually get in line? A live data pipeline that answers it every 10 minutes",
-    tags: ["Python", "SQL", "PySpark", "Airflow", "Data Engineering"],
+    tagline: "When one ride breaks down, where does the crowd go? A live pipeline that measures the ripple",
+    tags: ["Python", "SQL", "Systems Thinking", "PySpark", "Data Engineering"],
     year: "2026",
     color: "#1E2A44",
-    images: ["/photos/flight-of-passage-cover.png"],
+    images: ["/photos/flight-of-passage-cover.png", "/photos/flight-of-passage-ripple.png"],
     description:
-      "I waited three hours for Flight of Passage once. Totally worth it, but never again. So I built a pipeline that answers the question properly: every 10 minutes it pulls the posted wait for every ride at Animal Kingdom, cleans it, checks it, and updates a live page that shows the best hour to ride.\n\nIt follows a bronze, silver, gold design. Bronze keeps the raw feed exactly as received, silver deduplicates it, converts it to park time and flags anything odd, and gold is built in SQL (DuckDB) with window functions that find each day's best hour and a weekday heatmap. Quality checks catch late runs, stale feeds, schema changes and impossible jumps before they reach the page. I also rebuilt the cleaning step in PySpark and checked it matches the Python version row for row, and added an Airflow DAG with retries.\n\nIn the first five park days it ran 436 times with zero failures and collected 9,156 ride readings. The peak moved anywhere from 10 AM to 5 PM, but the line almost always eased mid-afternoon, and the day mattered even more: Sunday's average wait was nearly double Saturday's.",
-    outcome: "On Nov 30, the best hour to ride averaged 23 min against an 85 min peak, about 73% shorter.",
+      "The Disney app tells you how long a line is right now. It can't tell you what happens to the rest of the park when one ride stops. I waited three hours for Flight of Passage once, so I built a pipeline that watches every ride at Animal Kingdom every 10 minutes, catches when one goes down, and measures how far the crowd ripples into the other lines.\n\nEvery mid-day closure gets sorted into a breakdown, a scheduled break (it closes around then on other days too) or a park-wide pause (three or more rides close together, like a storm). For each breakdown, every other line is compared with its own normal wait at that same time on other days, so a line that always grows mid-morning isn't counted as a ripple. When Expedition Everest went down for 80 minutes, the crowd didn't spread evenly: it piled into Flight of Passage and a nearby meet and greet, while some lines actually got shorter as people left the area.\n\nUnder the hood it's a bronze, silver, gold pipeline. Bronze keeps the raw feed exactly as received, silver cleans and flags it, and gold is built in SQL (DuckDB): gaps-and-islands to find each closure, same-time baselines for the ripple, and window functions for the best hour to ride. Quality checks catch late runs, stale feeds and impossible jumps, and I rebuilt the cleaning step in PySpark to check it matches row for row. It's the same question I care about in any system: when one piece fails, what does it do to everything around it?",
+    outcome: "When Expedition Everest broke down for 80 min on Nov 30, Flight of Passage ran 15 min longer than normal (55 to 85 min).",
     outcomeLabel: "FINDING",
     links: [
       { label: "Live page", url: "https://flight-of-passage-live.vercel.app/" },
