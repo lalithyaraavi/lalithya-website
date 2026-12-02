@@ -16,7 +16,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   const images = project.images ?? (project.image ? [project.image] : []);
 
   return (
-    <div className="relative min-h-screen pt-28 pb-24 px-8 md:px-20 overflow-hidden">
+    <div className="relative min-h-screen pt-28 pb-16 px-8 md:px-20 overflow-hidden">
       <Blobs />
 
       {/* Back link */}
@@ -92,39 +92,41 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           )}
 
           <FadeIn delay={0.25}>
-            <p className="font-body text-ink leading-loose text-base mb-12 whitespace-pre-line">
+            <p className="font-body text-ink leading-loose text-base whitespace-pre-line">
               {project.description}
             </p>
           </FadeIn>
 
-          {project.outcome && (
-            <FadeIn delay={0.3}>
-              <div className="p-6 rounded-3xl bg-rose-light/30 border border-rose-light/50 mb-10">
-                <p className="font-mono text-xs text-rose tracking-widest mb-3">{project.outcomeLabel ?? "OUTCOME"}</p>
-                {project.outcomeLabel === "AWARDS" ? (
-                  <ul className="space-y-1">
-                    {project.outcome!.split("\n").map((item) => (
-                      <li key={item} className="font-body text-ink flex items-start gap-2">
-                        <span className="text-rose mt-1 shrink-0">✦</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="font-body text-ink leading-relaxed">{project.outcome}</p>
-                )}
-              </div>
-            </FadeIn>
-          )}
         </div>
 
-        {/* Right — carousel */}
-        {images.length > 0 && (
-          <FadeIn delay={0.15}>
-            <div className={`w-full shrink-0 sticky top-28 ${["spotify-hues", "sparktrace", "turnsight", "altwise"].includes(project.slug) ? "md:w-[540px] lg:w-[640px]" : "md:w-[380px] lg:w-[420px]"}`}>
-              <ProjectCarousel images={images} color={project.color} title={project.title} />
-            </div>
-          </FadeIn>
+        {/* Right — carousel and result */}
+        {(images.length > 0 || project.outcome) && (
+          <div className={`w-full shrink-0 md:sticky md:top-28 ${["spotify-hues", "sparktrace", "turnsight", "altwise", "hostilehost", "flight-of-passage"].includes(project.slug) ? "md:w-[460px] lg:w-[600px]" : "md:w-[380px] lg:w-[440px]"}`}>
+            {images.length > 0 && (
+              <FadeIn delay={0.15}>
+                <ProjectCarousel images={images} color={project.color} title={project.title} />
+              </FadeIn>
+            )}
+            {project.outcome && (
+              <FadeIn delay={0.25}>
+                <div className="p-6 rounded-3xl bg-rose-light/30 border border-rose-light/50 mt-6">
+                  <p className="font-mono text-xs text-rose tracking-widest mb-3">{project.outcomeLabel ?? "OUTCOME"}</p>
+                  {project.outcomeLabel === "AWARDS" ? (
+                    <ul className="space-y-1">
+                      {project.outcome!.split("\n").map((item) => (
+                        <li key={item} className="font-body text-ink flex items-start gap-2">
+                          <span className="text-rose mt-1 shrink-0">✦</span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="font-body text-ink leading-relaxed">{project.outcome}</p>
+                  )}
+                </div>
+              </FadeIn>
+            )}
+          </div>
         )}
       </div>
     </div>
