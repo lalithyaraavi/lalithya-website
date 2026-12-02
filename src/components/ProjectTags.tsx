@@ -17,6 +17,7 @@ export default function ProjectTags({ items }: { items: Project[] }) {
             <div className="top"><span className="la-mono">{p.year}</span><span className="la-mono">→</span></div>
             <h3>{p.title}</h3>
             <p>{p.tagline}</p>
+            {p.highlight && <span className="pr-chip">⑂ {p.highlight.chip}</span>}
             <div className="chips">{p.tags.join(" · ")}</div>
           </Link>
         );

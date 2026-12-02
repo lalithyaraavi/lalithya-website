@@ -55,6 +55,23 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             <div className="w-12 h-px bg-rose/40 mb-10" />
           </FadeIn>
 
+          {project.highlight && (
+            <FadeIn delay={0.19}>
+              <div className="pr-callout mb-10">
+                <div className="pr-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v5.256a2.251 2.251 0 1 0 1.5 0Zm-.75 7.378a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm8-1.5a2.25 2.25 0 1 0 1.5 0V7A2.5 2.5 0 0 0 11.25 4.5h-1.69l.97-.97a.75.75 0 0 0-1.06-1.06L7.22 4.72a.75.75 0 0 0 0 1.06l2.25 2.25a.75.75 0 1 0 1.06-1.06L9.56 6h1.69a1 1 0 0 1 1 1Zm.75 2.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                </div>
+                <div>
+                  <p className="pr-label">{project.highlight.label}</p>
+                  <p className="pr-text">{project.highlight.text}</p>
+                  {project.highlight.url && (
+                    <a href={project.highlight.url} target="_blank" rel="noopener noreferrer" className="pr-link">See the patch →</a>
+                  )}
+                </div>
+              </div>
+            </FadeIn>
+          )}
+
           {project.links && project.links.length > 0 && (
             <FadeIn delay={0.2}>
               <p className="font-mono text-xs text-rose tracking-widest mb-4">VIEW PROJECT</p>
